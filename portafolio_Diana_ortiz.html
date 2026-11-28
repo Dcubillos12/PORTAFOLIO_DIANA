@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 3: Presentation Portfolio — Step 1 & Step 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #140938;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Organic Fluid Blobs inspired by the Canva "Azul Manchas" reference */
+        .blob-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, #1c0e4f 0%, #110630 100%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.78;
+            animation: floatBlob 18s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            width: 38vw;
+            height: 38vw;
+            min-width: 280px;
+            min-height: 280px;
+            top: -10%;
+            left: -8%;
+            background: radial-gradient(circle, #4f46e5 0%, #2563eb 55%, transparent 80%);
+        }
+
+        .blob-2 {
+            width: 42vw;
+            height: 42vw;
+            min-width: 300px;
+            min-height: 300px;
+            bottom: -14%;
+            right: -6%;
+            background: radial-gradient(circle, #f3e8d2 0%, #e0a96d 35%, #7c3aed 75%, transparent 90%);
+            animation-delay: -6s;
+        }
+
+        .blob-3 {
+            width: 32vw;
+            height: 32vw;
+            min-width: 240px;
+            min-height: 240px;
+            top: 38%;
+            left: 34%;
+            background: radial-gradient(circle, #f97316 0%, #6366f1 55%, transparent 80%);
+            opacity: 0.42;
+            animation-delay: -11s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(25px, -20px) scale(1.06); }
+            100% { transform: translate(-20px, 25px) scale(0.96); }
+        }
+
+        /* Glassmorphism cards matching the reference slides */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 24px 60px rgba(7, 3, 24, 0.55);
+        }
+
+        .glass-card-strong {
+            background: rgba(34, 21, 84, 0.62);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(7, 3, 24, 0.5);
+        }
+
+        /* Slide transition */
+        .slide {
+            display: none;
+            animation: slideFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom sleek scrollbar inside text containers if needed on small viewports */
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 9999px;
+        }
+
+        @media print {
+            body { background: #140938 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .slide { display: flex !important; min-height: 100vh; page-break-after: always; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-indigo-400 selection:text-white">
+
+    <!-- Ambient Fluid Gradient Blobs Background -->
+    <div class="blob-bg" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Minimal Top Presentation Bar -->
+    <header class="relative z-20 w-full px-4 sm:px-8 pt-4 pb-2 flex items-center justify-between no-print">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full border border-white/30 bg-white/10 backdrop-blur-md flex items-center justify-center">
+                <i data-lucide="presentation" class="w-4 h-4 text-amber-200"></i>
+            </div>
+            <span class="font-display text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/80">
+                Step 3 • Portfolio
+            </span>
+        </div>
+
+        <!-- Slide Indicator Dots -->
+        <div class="flex items-center gap-2" id="slide-dots" role="tablist" aria-label="Presentation Slides">
+            <button onclick="goToSlide(0)" class="dot-btn h-2.5 rounded-full transition-all duration-300 bg-white w-8" aria-label="Slide 1"></button>
+            <button onclick="goToSlide(1)" class="dot-btn h-2.5 rounded-full transition-all duration-300 bg-white/30 hover:bg-white/60 w-2.5" aria-label="Slide 2"></button>
+            <button onclick="goToSlide(2)" class="dot-btn h-2.5 rounded-full transition-all duration-300 bg-white/30 hover:bg-white/60 w-2.5" aria-label="Slide 3"></button>
+            <button onclick="goToSlide(3)" class="dot-btn h-2.5 rounded-full transition-all duration-300 bg-white/30 hover:bg-white/60 w-2.5" aria-label="Slide 4"></button>
+            <button onclick="goToSlide(4)" class="dot-btn h-2.5 rounded-full transition-all duration-300 bg-white/30 hover:bg-white/60 w-2.5" aria-label="Slide 5"></button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <span id="slide-counter" class="text-xs font-display font-semibold text-white/75 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+                01 / 05
+            </span>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- PRESENTATION SLIDES DECK (5 SLIDES - CANVA REFERENCE LAYOUT)        -->
+    <!-- =================================================================== -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-8 py-4">
+        <div class="w-full max-w-6xl">
+
+            <!-- =============================================================== -->
+            <!-- SLIDE 1: COVER SLIDE (Inspired by Reference Slide 1)            -->
+            <!-- =============================================================== -->
+            <section class="slide active flex-col items-center justify-center text-center min-h-[72vh] rounded-[32px] glass-card p-8 sm:p-16 relative overflow-hidden">
+                <!-- Subtle decorative window frame lines like reference -->
+                <div class="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center mb-8 bg-white/5">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-200"></i>
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] max-w-3xl">
+                    English Learning<br>Portfolio
+                </h1>
+
+                <p class="mt-4 font-display text-sm sm:text-lg font-medium tracking-widest uppercase text-indigo-200/90">
+                    Step 1 &amp; Step 2: Course Learning Reflection
+                </p>
+
+                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="goToSlide(1)" class="px-8 py-3.5 rounded-xl border border-white/40 bg-white/10 hover:bg-white hover:text-[#140938] text-white font-display font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg active:scale-95">
+                        Start Presentation
+                    </button>
+                </div>
+
+                <!-- Quick Slide Jump Pills -->
+                <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-3xl">
+                    <button onclick="goToSlide(1)" class="p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/15 text-left transition-all">
+                        <span class="block text-[11px] uppercase tracking-wider text-amber-200 font-semibold">Slide 02</span>
+                        <span class="block text-xs sm:text-sm font-display font-bold text-white mt-0.5 truncate">Step 1 • Outcomes</span>
+                    </button>
+                    <button onclick="goToSlide(2)" class="p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/15 text-left transition-all">
+                        <span class="block text-[11px] uppercase tracking-wider text-sky-300 font-semibold">Slide 03</span>
+                        <span class="block text-xs sm:text-sm font-display font-bold text-white mt-0.5 truncate">Step 1 • Strategies</span>
+                    </button>
+                    <button onclick="goToSlide(3)" class="p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/15 text-left transition-all">
+                        <span class="block text-[11px] uppercase tracking-wider text-indigo-300 font-semibold">Slide 04</span>
+                        <span class="block text-xs sm:text-sm font-display font-bold text-white mt-0.5 truncate">Step 2 • 1 &amp; 2</span>
+                    </button>
+                    <button onclick="goToSlide(4)" class="p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/15 text-left transition-all">
+                        <span class="block text-[11px] uppercase tracking-wider text-orange-200 font-semibold">Slide 05</span>
+                        <span class="block text-xs sm:text-sm font-display font-bold text-white mt-0.5 truncate">Step 2 • 3 &amp; 4</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SLIDE 2: STEP 1 - PART 1 (Inspired by Reference Slide 2)        -->
+            <!-- Browser-Window Framed Title + Exact Text + Related Image        -->
+            <!-- =============================================================== -->
+            <section class="slide flex-col justify-center min-h-[72vh] rounded-[32px] glass-card p-6 sm:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Left Side: Browser Window Frame (from Canva reference Slide 2) + Image -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- Reference Browser Frame Card -->
+                        <div class="rounded-2xl border border-white/30 bg-white/10 backdrop-blur-md overflow-hidden shadow-xl">
+                            <div class="px-4 py-2.5 border-b border-white/20 flex items-center gap-1.5 bg-white/5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/50"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/50"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/50"></span>
+                                <span class="ml-2 text-[11px] uppercase tracking-widest text-white/70 font-semibold">Step 1</span>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
+                                    Course Contents &amp; Communication Skills
+                                </h2>
+                            </div>
+                        </div>
+
+                        <!-- Related Image: Daily routines, work duties & means of transport -->
+                        <div class="rounded-2xl overflow-hidden border border-white/25 shadow-xl aspect-[16/10] bg-indigo-950/60">
+                            <img 
+                                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/900x560/1e1b4b/e0e7ff?text=Step+1+%E2%80%A2+Communication+Skills';"
+                                alt="Daily routines, jobs, and communication skills" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Exact User Text (Step 1 - Paragraphs 1 & 2) -->
+                    <div class="lg:col-span-7 glass-card-strong rounded-3xl p-6 sm:p-9 space-y-5 max-h-[62vh] overflow-y-auto custom-scroll">
+                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
+                            Reviewing the course contents across the different learning outcomes allowed me to identify clear moments where my English communication skills improved significantly. At the beginning of the process, practicing the simple present tense together with vocabulary about jobs and leisure activities helped me describe my daily routines, responsibilities, and free-time habits with greater confidence. Instead of relying on isolated words, I began constructing complete, coherent sentences to talk about my weekday schedule, my work duties, and the activities I enjoy on weekends.
+                        </p>
+                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
+                            Another important turning point occurred when studying comparatives and superlatives alongside food and means of transport. Learning how to compare products, prices, dishes, and different ways of commuting enabled me to express personal preferences and make practical recommendations in everyday contexts. Finally, mastering modal verbs such as should and shouldn’t marked a major step forward in my communicative ability, as I was able to give clear advice, suggest healthy habits, and propose responsible actions in real-life situations.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SLIDE 3: STEP 1 - PART 2 (Inspired by Reference Slide 3)        -->
+            <!-- Split Glass Card + Side Image + Exact Text                      -->
+            <!-- =============================================================== -->
+            <section class="slide flex-col justify-center min-h-[72vh] rounded-[32px] glass-card p-6 sm:p-12">
+                <div class="text-center mb-6 sm:mb-8">
+                    <span class="text-xs uppercase tracking-[0.2em] text-amber-200 font-display font-semibold">Step 1</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
+                        Learning Strategies That Helped Me Learn Best
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Left: Exact User Text inside Translucent Violet Panel -->
+                    <div class="lg:col-span-7 glass-card-strong rounded-3xl p-6 sm:p-9 flex flex-col justify-center space-y-5 max-h-[56vh] overflow-y-auto custom-scroll">
+                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
+                            To achieve these improvements, I applied several active learning strategies that made studying more structured and meaningful. First, creating personalized vocabulary lists organized by topic—such as professions, food, and transportation—helped me retain new terms and review them quickly before completing written and speaking tasks. Second, reading short stories and practical texts outside of class allowed me to observe grammar structures in natural contexts, reinforcing my understanding of verb conjugations and sentence order.
+                        </p>
+                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
+                            In addition, connecting grammar rules to real-life examples from my own daily routine was especially effective. Writing short paragraphs about my actual schedule, comparing familiar options, and formulating advice using should and shouldn’t transformed abstract rules into practical communication tools. Combined with consistent time management and regular self-review, these strategies strengthened my accuracy, expanded my vocabulary, and increased my confidence when expressing ideas in English.
+                        </p>
+                    </div>
+
+                    <!-- Right: Dual Related Photos (Reading short stories & Writing vocabulary lists) -->
+                    <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="rounded-2xl overflow-hidden border border-white/25 shadow-xl h-44 sm:h-52 lg:h-full bg-indigo-950/60">
+                            <img 
+                                src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/900x450/1e1b4b/e0e7ff?text=Reading+Short+Stories';"
+                                alt="Reading short stories and practical texts" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="rounded-2xl overflow-hidden border border-white/25 shadow-xl h-44 sm:h-52 lg:h-full bg-indigo-950/60">
+                            <img 
+                                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/900x450/1e1b4b/e0e7ff?text=Vocabulary+Lists+%26+Writing';"
+                                alt="Writing vocabulary lists and short paragraphs" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SLIDE 4: STEP 2 - ASPECTS 1 & 2 (Inspired by Reference Slide 4) -->
+            <!-- Glass Cards with Circular Top Photos + Exact User Text          -->
+            <!-- =============================================================== -->
+            <section class="slide flex-col justify-center min-h-[72vh] rounded-[32px] glass-card p-6 sm:p-12">
+                <div class="text-center mb-8 sm:mb-12">
+                    <span class="text-xs uppercase tracking-[0.2em] text-sky-300 font-display font-semibold">Step 2</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
+                        Step 2: Course Learning Reflection
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
+                    
+                    <!-- Card 1: 1. My Starting Point -->
+                    <article class="glass-card-strong rounded-3xl p-6 sm:p-8 pt-14 sm:pt-16 relative flex flex-col">
+                        <!-- Circular Top Photo matching Canva Reference Slide 4 -->
+                        <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#2e1c6b] shadow-xl absolute -top-12 left-1/2 -translate-x-1/2 bg-indigo-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x300/312e81/ffffff?text=1';"
+                                alt="Interacting with classmates and beginning the course" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-200 text-center mb-4">
+                            1. My Starting Point
+                        </h3>
+                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
+                            When I began this English course, my primary goal was to strengthen my foundational communication skills and gain greater confidence when expressing ideas in both written and spoken contexts. Given my academic and professional responsibilities, I expected the course to provide practical tools that I could connect directly to real-life situations, such as describing daily routines, discussing work activities, and interacting effectively with classmates. At the outset, I hoped to move beyond translating isolated words and develop a more natural flow when forming complete sentences.
+                        </p>
+                    </article>
+
+                    <!-- Card 2: 2. My Progress -->
+                    <article class="glass-card-strong rounded-3xl p-6 sm:p-8 pt-14 sm:pt-16 relative flex flex-col mt-8 md:mt-0">
+                        <!-- Circular Top Photo matching Canva Reference Slide 4 -->
+                        <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#2e1c6b] shadow-xl absolute -top-12 left-1/2 -translate-x-1/2 bg-indigo-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=400&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x300/312e81/ffffff?text=2';"
+                                alt="Understanding course readings and grammar progress" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-sky-300 text-center mb-4">
+                            2. My Progress
+                        </h3>
+                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
+                            Throughout the semester, my language skills and overall comprehension grew steadily across grammar, vocabulary, and fluency. By practicing key structures such as the simple present tense, comparatives and superlatives, and modal verbs like should and shouldn’t, I learned how to organize my ideas more accurately and give clear descriptions, comparisons, and recommendations. In addition, expanding my vocabulary in areas like professions, leisure activities, food, and means of transport allowed me to understand course readings more easily and communicate with greater precision and fluency than when I started.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SLIDE 5: STEP 2 - ASPECTS 3 & 4 (Inspired by Reference Slide 4) -->
+            <!-- Glass Cards with Circular Top Photos + Exact User Text          -->
+            <!-- =============================================================== -->
+            <section class="slide flex-col justify-center min-h-[72vh] rounded-[32px] glass-card p-6 sm:p-12">
+                <div class="text-center mb-8 sm:mb-12">
+                    <span class="text-xs uppercase tracking-[0.2em] text-amber-200 font-display font-semibold">Step 2: Course Learning Reflection</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
+                        Challenges, Strategies &amp; Projection
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
+                    
+                    <!-- Card 3: 3. My Challenges and Strategies -->
+                    <article class="glass-card-strong rounded-3xl p-6 sm:p-8 pt-14 sm:pt-16 relative flex flex-col">
+                        <!-- Circular Top Photo: Checklists & evening review -->
+                        <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#2e1c6b] shadow-xl absolute -top-12 left-1/2 -translate-x-1/2 bg-indigo-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=400&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x300/312e81/ffffff?text=3';"
+                                alt="Structured checklists and evening review sessions" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-orange-200 text-center mb-4">
+                            3. My Challenges and Strategies
+                        </h3>
+                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
+                            One of my main challenges during the course was retaining new vocabulary and applying grammar rules spontaneously without hesitating or translating mentally from Spanish. Balancing full-time work, family duties, and university coursework also required disciplined time management. To overcome these difficulties, I implemented several effective learning strategies, including creating topic-based vocabulary lists, reading short stories in English to see grammar in natural contexts, and writing practical examples based on my own daily routine. Consistent evening review sessions and structured checklists helped me stay organized and turn difficult concepts into familiar habits.
+                        </p>
+                    </article>
+
+                    <!-- Card 4: 4. My Projection -->
+                    <article class="glass-card-strong rounded-3xl p-6 sm:p-8 pt-14 sm:pt-16 relative flex flex-col mt-8 md:mt-0">
+                        <!-- Circular Top Photo: Future educator in university environment -->
+                        <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#2e1c6b] shadow-xl absolute -top-12 left-1/2 -translate-x-1/2 bg-indigo-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=400&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x300/312e81/ffffff?text=4';"
+                                alt="Future educator in university academic environment" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-indigo-200 text-center mb-4">
+                            4. My Projection
+                        </h3>
+                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
+                            Everything I learned in this course will directly support my future university studies, my professional development, and my personal growth as a future educator. Having a stronger command of English grammar, vocabulary, and self-study strategies gives me a solid foundation for upcoming language courses and academic readings. Furthermore, improving my communication skills and independent learning habits prepares me to access broader educational resources, collaborate effectively in academic environments, and continue advancing toward my long-term career goals.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Bottom Presentation Controls -->
+    <footer class="relative z-20 w-full px-4 sm:px-8 pb-5 pt-2 flex items-center justify-between no-print">
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-white transition-all">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Export / Print</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+            <button id="prev-btn" onclick="changeSlide(-1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:pointer-events-none border border-white/25 text-sm font-display font-semibold text-white transition-all active:scale-95">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                <span>Previous</span>
+            </button>
+            <button id="next-btn" onclick="changeSlide(1)" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-[#140938] hover:bg-amber-100 disabled:opacity-35 disabled:pointer-events-none text-sm font-display font-bold transition-all shadow-lg active:scale-95">
+                <span>Next</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1.5 text-xs text-white/60">
+            <kbd class="px-2 py-1 rounded bg-white/10 border border-white/15">←</kbd>
+            <kbd class="px-2 py-1 rounded bg-white/10 border border-white/15">→</kbd>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot-btn');
+        const counter = document.getElementById('slide-counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function updatePresentation() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.remove('bg-white/30', 'w-2.5');
+                    dot.classList.add('bg-white', 'w-8');
+                } else {
+                    dot.classList.remove('bg-white', 'w-8');
+                    dot.classList.add('bg-white/30', 'w-2.5');
+                }
+            });
+
+            counter.textContent = `0${currentSlide + 1} / 0${slides.length}`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        function changeSlide(direction) {
+            const target = currentSlide + direction;
+            if (target >= 0 && target < slides.length) {
+                currentSlide = target;
+                updatePresentation();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < slides.length) {
+                currentSlide = index;
+                updatePresentation();
+            }
+        }
+
+        // Keyboard navigation (Left / Right arrows)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // Touch swipe support for mobile/tablet presentations
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) changeSlide(1);
+                else changeSlide(-1);
+            }
+        }, { passive: true });
+
+        updatePresentation();
+    </script>
+</body>
+</html>
