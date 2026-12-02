@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Step 3: Presentation Portfolio — Step 1 & Step 2</title>
+    <title>Voices of Reflection — Diana Johana Ortiz Marin</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -106,6 +106,28 @@
             box-shadow: 0 20px 50px rgba(7, 3, 24, 0.5);
         }
 
+        .cover-photo {
+            position: absolute;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 45px rgba(7, 3, 24, 0.42);
+            opacity: 0.9;
+        }
+
+        .cover-photo img,
+        .visual-photo img,
+        .card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .visual-photo,
+        .card-photo {
+            overflow: hidden;
+            background: rgba(30, 27, 75, 0.75);
+        }
+
         /* Slide transition */
         .slide {
             display: none;
@@ -163,7 +185,7 @@
                 <i data-lucide="presentation" class="w-4 h-4 text-amber-200"></i>
             </div>
             <span class="font-display text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/80">
-                Step 3 • Portfolio
+                Voices of Reflection
             </span>
         </div>
 
@@ -193,20 +215,41 @@
             <!-- SLIDE 1: COVER SLIDE (Inspired by Reference Slide 1)            -->
             <!-- =============================================================== -->
             <section class="slide active flex-col items-center justify-center text-center min-h-[72vh] rounded-[32px] glass-card p-8 sm:p-16 relative overflow-hidden">
+                <div class="cover-photo hidden sm:block w-36 h-44 -left-4 top-8 rounded-[28px] -rotate-6">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=85" alt="English learning with classmates">
+                </div>
+                <div class="cover-photo hidden md:block w-32 h-32 right-8 top-12 rounded-full rotate-6">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=85" alt="Writing in English">
+                </div>
+                <div class="cover-photo hidden sm:block w-40 h-28 right-3 bottom-8 rounded-[24px] rotate-3">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=85" alt="Reading and learning">
+                </div>
+
                 <!-- Subtle decorative window frame lines like reference -->
                 <div class="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center mb-8 bg-white/5">
                     <i data-lucide="sparkles" class="w-5 h-5 text-amber-200"></i>
                 </div>
 
                 <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] max-w-3xl">
-                    English Learning<br>Portfolio
+                    Voices of<br>Reflection
                 </h1>
 
                 <p class="mt-4 font-display text-sm sm:text-lg font-medium tracking-widest uppercase text-indigo-200/90">
-                    Step 1 &amp; Step 2: Course Learning Reflection
+                    Presentation Portfolio
                 </p>
 
-                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <div class="px-5 py-3 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-left">
+                        <span class="block text-[10px] uppercase tracking-[0.22em] text-amber-200/90 font-semibold">Student’s name</span>
+                        <span class="block mt-1 font-display text-sm sm:text-base font-bold text-white">Diana Johana Ortiz Marin</span>
+                    </div>
+                    <div class="px-5 py-3 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-left">
+                        <span class="block text-[10px] uppercase tracking-[0.22em] text-sky-200/90 font-semibold">Number Group</span>
+                        <span class="block mt-1 font-display text-sm sm:text-base font-bold text-white">518002_286</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
                     <button onclick="goToSlide(1)" class="px-8 py-3.5 rounded-xl border border-white/40 bg-white/10 hover:bg-white hover:text-[#140938] text-white font-display font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg active:scale-95">
                         Start Presentation
                     </button>
@@ -257,24 +300,33 @@
                             </div>
                         </div>
 
-                        <!-- Related Image: Daily routines, work duties & means of transport -->
-                        <div class="rounded-2xl overflow-hidden border border-white/25 shadow-xl aspect-[16/10] bg-indigo-950/60">
-                            <img 
-                                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85" 
-                                onerror="this.onerror=null;this.src='https://placehold.co/900x560/1e1b4b/e0e7ff?text=Step+1+%E2%80%A2+Communication+Skills';"
-                                alt="Daily routines, jobs, and communication skills" 
-                                class="w-full h-full object-cover"
-                            >
+                        <!-- Visual collage: routines, work, and learning -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="visual-photo col-span-2 rounded-2xl border border-white/25 shadow-xl h-36 sm:h-44">
+                                <img
+                                    src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/900x560/1e1b4b/e0e7ff?text=Communication+Skills';"
+                                    alt="Daily routines, jobs, and communication skills"
+                                >
+                            </div>
+                            <div class="visual-photo rounded-xl border border-white/20 shadow-lg h-24">
+                                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=85" alt="Daily routine">
+                            </div>
+                            <div class="visual-photo rounded-xl border border-white/20 shadow-lg h-24">
+                                <img src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?auto=format&fit=crop&w=500&q=85" alt="Transportation and travel">
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Right Side: Exact User Text (Step 1 - Paragraphs 1 & 2) -->
+                    <!-- Right Side: Concise Summary (Step 1) -->
                     <div class="lg:col-span-7 glass-card-strong rounded-3xl p-6 sm:p-9 space-y-5 max-h-[62vh] overflow-y-auto custom-scroll">
-                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
-                            Reviewing the course contents across the different learning outcomes allowed me to identify clear moments where my English communication skills improved significantly. At the beginning of the process, practicing the simple present tense together with vocabulary about jobs and leisure activities helped me describe my daily routines, responsibilities, and free-time habits with greater confidence. Instead of relying on isolated words, I began constructing complete, coherent sentences to talk about my weekday schedule, my work duties, and the activities I enjoy on weekends.
-                        </p>
-                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
-                            Another important turning point occurred when studying comparatives and superlatives alongside food and means of transport. Learning how to compare products, prices, dishes, and different ways of commuting enabled me to express personal preferences and make practical recommendations in everyday contexts. Finally, mastering modal verbs such as should and shouldn’t marked a major step forward in my communicative ability, as I was able to give clear advice, suggest healthy habits, and propose responsible actions in real-life situations.
+                        <ul class="text-white/95 text-sm sm:text-base leading-[1.75] space-y-4 list-disc pl-5">
+                            <li>The simple present helped me describe routines, jobs, responsibilities, and leisure activities with complete sentences.</li>
+                            <li>Comparatives and superlatives improved my ability to compare food, prices, products, and means of transport.</li>
+                            <li>Using <em>should</em> and <em>shouldn’t</em> allowed me to give clear recommendations and responsible advice.</li>
+                        </ul>
+                        <p class="text-amber-200 text-sm sm:text-base font-semibold border-t border-white/15 pt-4">
+                            Main improvement: I now communicate more naturally through practical, everyday situations.
                         </p>
                     </div>
 
@@ -294,32 +346,39 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                    <!-- Left: Exact User Text inside Translucent Violet Panel -->
+                    <!-- Left: Concise Summary inside Translucent Violet Panel -->
                     <div class="lg:col-span-7 glass-card-strong rounded-3xl p-6 sm:p-9 flex flex-col justify-center space-y-5 max-h-[56vh] overflow-y-auto custom-scroll">
-                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
-                            To achieve these improvements, I applied several active learning strategies that made studying more structured and meaningful. First, creating personalized vocabulary lists organized by topic—such as professions, food, and transportation—helped me retain new terms and review them quickly before completing written and speaking tasks. Second, reading short stories and practical texts outside of class allowed me to observe grammar structures in natural contexts, reinforcing my understanding of verb conjugations and sentence order.
-                        </p>
-                        <p class="text-white/95 text-sm sm:text-base leading-[1.85] indent-6">
-                            In addition, connecting grammar rules to real-life examples from my own daily routine was especially effective. Writing short paragraphs about my actual schedule, comparing familiar options, and formulating advice using should and shouldn’t transformed abstract rules into practical communication tools. Combined with consistent time management and regular self-review, these strategies strengthened my accuracy, expanded my vocabulary, and increased my confidence when expressing ideas in English.
+                        <ul class="text-white/95 text-sm sm:text-base leading-[1.75] space-y-4 list-disc pl-5">
+                            <li><strong>Topic-based vocabulary lists</strong> helped me organize and review words about professions, food, and transportation.</li>
+                            <li><strong>Reading short stories and practical texts</strong> showed me how grammar works in real contexts.</li>
+                            <li><strong>Real-life writing</strong> turned my routines and opinions into examples for practice.</li>
+                            <li><strong>Regular review and time management</strong> improved my accuracy and confidence.</li>
+                        </ul>
+                        <p class="text-amber-200 text-sm sm:text-base font-semibold border-t border-white/15 pt-4">
+                            Best strategy: connecting English lessons with my daily life.
                         </p>
                     </div>
 
-                    <!-- Right: Dual Related Photos (Reading short stories & Writing vocabulary lists) -->
-                    <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-4">
-                        <div class="rounded-2xl overflow-hidden border border-white/25 shadow-xl h-44 sm:h-52 lg:h-full bg-indigo-950/60">
+                    <!-- Right: Visual collage of learning strategies -->
+                    <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-2 gap-3 content-stretch">
+                        <div class="visual-photo col-span-2 rounded-2xl border border-white/25 shadow-xl h-44 sm:h-52 lg:h-48">
                             <img 
                                 src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85" 
                                 onerror="this.onerror=null;this.src='https://placehold.co/900x450/1e1b4b/e0e7ff?text=Reading+Short+Stories';"
                                 alt="Reading short stories and practical texts" 
-                                class="w-full h-full object-cover"
                             >
                         </div>
-                        <div class="rounded-2xl overflow-hidden border border-white/25 shadow-xl h-44 sm:h-52 lg:h-full bg-indigo-950/60">
+                        <div class="visual-photo rounded-xl border border-white/20 shadow-lg h-28">
                             <img 
                                 src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85" 
                                 onerror="this.onerror=null;this.src='https://placehold.co/900x450/1e1b4b/e0e7ff?text=Vocabulary+Lists+%26+Writing';"
                                 alt="Writing vocabulary lists and short paragraphs" 
-                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="visual-photo rounded-xl border border-white/20 shadow-lg h-28">
+                            <img
+                                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85"
+                                alt="Planning and reviewing study notes"
                             >
                         </div>
                     </div>
@@ -345,8 +404,8 @@
                         <!-- Circular Top Photo matching Canva Reference Slide 4 -->
                         <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#2e1c6b] shadow-xl absolute -top-12 left-1/2 -translate-x-1/2 bg-indigo-900">
                             <img 
-                                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=85" 
-                                onerror="this.onerror=null;this.src='https://placehold.co/300x300/312e81/ffffff?text=1';"
+                                src="https://images.pexels.com/photos/4144222/pexels-photo-4144222.jpeg?auto=compress&cs=tinysrgb&w=400"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=400&q=85';"
                                 alt="Interacting with classmates and beginning the course" 
                                 class="w-full h-full object-cover"
                             >
@@ -354,9 +413,18 @@
                         <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-200 text-center mb-4">
                             1. My Starting Point
                         </h3>
-                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
-                            When I began this English course, my primary goal was to strengthen my foundational communication skills and gain greater confidence when expressing ideas in both written and spoken contexts. Given my academic and professional responsibilities, I expected the course to provide practical tools that I could connect directly to real-life situations, such as describing daily routines, discussing work activities, and interacting effectively with classmates. At the outset, I hoped to move beyond translating isolated words and develop a more natural flow when forming complete sentences.
-                        </p>
+                        <div class="card-photo rounded-2xl h-28 mb-4 border border-white/15">
+                            <img
+                                src="https://images.pexels.com/photos/4144222/pexels-photo-4144222.jpeg?auto=compress&cs=tinysrgb&w=700"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=85';"
+                                alt="Beginning my university learning journey"
+                            >
+                        </div>
+                        <ul class="text-white/95 text-sm sm:text-[15px] leading-[1.75] space-y-3 list-disc pl-5">
+                            <li>My goal was to communicate with more confidence in writing and speaking.</li>
+                            <li>I needed practical tools for daily routines and work activities.</li>
+                            <li>I wanted to build complete sentences instead of translating words.</li>
+                        </ul>
                     </article>
 
                     <!-- Card 2: 2. My Progress -->
@@ -373,9 +441,14 @@
                         <h3 class="font-display text-xl sm:text-2xl font-bold text-sky-300 text-center mb-4">
                             2. My Progress
                         </h3>
-                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
-                            Throughout the semester, my language skills and overall comprehension grew steadily across grammar, vocabulary, and fluency. By practicing key structures such as the simple present tense, comparatives and superlatives, and modal verbs like should and shouldn’t, I learned how to organize my ideas more accurately and give clear descriptions, comparisons, and recommendations. In addition, expanding my vocabulary in areas like professions, leisure activities, food, and means of transport allowed me to understand course readings more easily and communicate with greater precision and fluency than when I started.
-                        </p>
+                        <div class="card-photo rounded-2xl h-28 mb-4 border border-white/15">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=85" alt="Improving language and academic skills">
+                        </div>
+                        <ul class="text-white/95 text-sm sm:text-[15px] leading-[1.75] space-y-3 list-disc pl-5">
+                            <li>I improved in grammar, vocabulary, comprehension, and fluency.</li>
+                            <li>I learned to describe, compare, and recommend ideas clearly.</li>
+                            <li>My vocabulary is now more useful in academic and everyday situations.</li>
+                        </ul>
                     </article>
 
                 </div>
@@ -409,9 +482,14 @@
                         <h3 class="font-display text-xl sm:text-2xl font-bold text-orange-200 text-center mb-4">
                             3. My Challenges and Strategies
                         </h3>
-                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
-                            One of my main challenges during the course was retaining new vocabulary and applying grammar rules spontaneously without hesitating or translating mentally from Spanish. Balancing full-time work, family duties, and university coursework also required disciplined time management. To overcome these difficulties, I implemented several effective learning strategies, including creating topic-based vocabulary lists, reading short stories in English to see grammar in natural contexts, and writing practical examples based on my own daily routine. Consistent evening review sessions and structured checklists helped me stay organized and turn difficult concepts into familiar habits.
-                        </p>
+                        <div class="card-photo rounded-2xl h-28 mb-4 border border-white/15">
+                            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=85" alt="Organizing study strategies and daily planning">
+                        </div>
+                        <ul class="text-white/95 text-sm sm:text-[15px] leading-[1.75] space-y-3 list-disc pl-5">
+                            <li>I struggled to remember vocabulary and use grammar quickly.</li>
+                            <li>Work, family, and study required better time management.</li>
+                            <li>I used vocabulary lists, reading, writing, evening reviews, and checklists.</li>
+                        </ul>
                     </article>
 
                     <!-- Card 4: 4. My Projection -->
@@ -428,9 +506,14 @@
                         <h3 class="font-display text-xl sm:text-2xl font-bold text-indigo-200 text-center mb-4">
                             4. My Projection
                         </h3>
-                        <p class="text-white/95 text-sm sm:text-[15px] leading-[1.8] indent-6">
-                            Everything I learned in this course will directly support my future university studies, my professional development, and my personal growth as a future educator. Having a stronger command of English grammar, vocabulary, and self-study strategies gives me a solid foundation for upcoming language courses and academic readings. Furthermore, improving my communication skills and independent learning habits prepares me to access broader educational resources, collaborate effectively in academic environments, and continue advancing toward my long-term career goals.
-                        </p>
+                        <div class="card-photo rounded-2xl h-28 mb-4 border border-white/15">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=85" alt="Future goals in education and teaching">
+                        </div>
+                        <ul class="text-white/95 text-sm sm:text-[15px] leading-[1.75] space-y-3 list-disc pl-5">
+                            <li>I will use English in future university courses and academic readings.</li>
+                            <li>Stronger communication skills will support my professional development.</li>
+                            <li>I will continue using independent study strategies as a future educator.</li>
+                        </ul>
                     </article>
 
                 </div>
